@@ -1,0 +1,994 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  color: #222;
+}
+
+/* Header styling */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1em 2em;
+  background: #111;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 50px;
+  margin-right: 10px;
+}
+
+/* Default nav for desktop */
+nav {
+  display: flex;
+  gap: 1em;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Hamburger buttons */
+.hamburger {
+  display: none;
+  font-size: 2em;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: none;
+  transition: transform 0.2s ease;
+}
+
+.hamburger span:hover {
+  transform: scale(1.1);
+}
+
+#nav-menu a:hover {
+  color: #e60000;
+}
+
+/* Mobile styles */
+@media screen and (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #111;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    padding: 1em;
+    border-radius: 0 0 10px 10px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  #menu-icon {
+    display: inline;
+  }
+
+  #close-icon {
+    display: none;
+  }
+
+  .hamburger.open #menu-icon {
+    display: none;
+  }
+
+  .hamburger.open #close-icon {
+    display: inline;
+  }
+}
+
+/* Hero Section */
+.hero-full {
+  height: 100vh;
+  background: url('images/Hero1.png') center center / cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-overlay {
+  background-color: rgba(0, 0, 0, 0.6); /* dark filter */
+  padding: 2em;
+  border-radius: 12px;
+  max-width: 80%;
+}
+
+.hero-overlay h2 {
+  font-size: 2.5em;
+  margin-bottom: 0.5em;
+  animation: fadeInDown 1s ease;
+}
+
+.hero-overlay p {
+  font-size: 1.2em;
+  margin-bottom: 1em;
+  animation: fadeInUp 1.2s ease;
+}
+
+.hero-overlay .cta-btn {
+  background: #e60000;
+  padding: 0.8em 1.5em;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+  animation: fadeIn 1.5s ease;
+}
+
+.hero-overlay .cta-btn:hover {
+  background: #990000;
+}
+
+/* Horizontal image loop */
+.image-loop-section {
+  overflow: hidden;
+  background-color: #111;
+  padding: 2em 0;
+}
+
+.image-loop-container {
+  width: 100%;
+  position: relative;
+}
+
+.image-strip {
+  display: flex;
+  gap: 1.2em;
+  width: calc(150px * 40 + 1.2em * 9); /* Total width of images + gaps */
+  animation: loopScroll 50s linear infinite;
+}
+
+
+.image-strip img {
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Animation */
+@keyframes loopScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* login / sign-up section */
+/* Auth Section Container */
+.auth-section {
+  padding: 3em 2em;
+  display: flex;
+  justify-content: center;
+  background-color: #fff;
+  text-align: center;
+  background-repeat: no-repeat;
+}
+
+/* Form Box */
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  padding-bottom: 90px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Swappable Forms */
+.form-wrapper {
+  position: relative;
+  text-align: center;
+  height: auto;
+  transition: height 0.3s ease;
+}
+
+.form-content.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+  position: relative; /* Important change */
+}
+
+/* Form Visibility & Animation */
+.form-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 2em;
+  box-sizing: border-box;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+}
+
+.form-content.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+/* Form Elements */
+.form-content h3 {
+  text-align: center;
+  font-size: 1.6em;
+  margin-bottom: 1em;
+  color: #e60000;
+}
+
+.form-content input {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 1em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.form-content button {
+  width: 100%;
+  padding: 0.9em;
+  font-size: 1em;
+  background: #e60000;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.form-content input,
+.form-content button {
+  padding: 0.9em;
+  margin-bottom: 1em;
+  width: 100%;
+  box-sizing: border-box; /* ensures padding doesn't break layout */
+}
+
+.form-content button:hover {
+  background: #990000;
+}
+
+/* Toggle Text */
+.form-toggle-text {
+  text-align: center;
+  margin-top: 1em;
+  font-size: 0.95em;
+  color: #444;
+}
+
+.form-toggle-text span {
+  color: #e60000;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.form-toggle-text span:hover {
+  color: #990000;
+}
+
+
+
+/* Animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+/* Features section */
+.homepage-features {
+  text-align: center;
+  padding: 3em 2em;
+  background: #222;
+}
+
+.homepage-features h2 {
+  font-size: 2em;
+  margin: 1em;
+  color: #e60000;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5em;
+  margin-top: 1em;
+}
+
+.feature-box {
+  background: #f5f5f5;
+  padding: 1.2em;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.timer {
+  text-align: center;
+  padding: 3em 2em;
+  background: #f9f9f9;
+  border-top: 4px solid #e60000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.timer h2 {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+}
+
+#countdown {
+  font-size: 3em;
+  margin: 1em 0;
+  color: #222;
+}
+
+.timer button {
+  margin: 0.5em;
+  padding: 0.6em 1.2em;
+  border: none;
+  background: #e60000;
+  color: #fff;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.timer button:hover {
+  background: #990000;
+}
+
+.progress-chart {
+  padding: 3em 2em;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.progress-chart h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 1em;
+}
+
+#progressChart {
+  max-width: 90%;
+  margin: auto;
+}
+
+/* For all pages footer */
+footer {
+  background-color: #111;
+  color: #ccc;
+  text-align: center;
+  padding: 2em 1em;
+  margin-top: 3em;
+}
+
+footer p {
+  margin: 0.5em 0;
+  font-size: 0.9em;
+}
+
+footer .socials {
+  margin-top: 1em;
+}
+
+footer .socials a {
+  color: #e60000;
+  margin: 0 0.7em;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+footer .socials a:hover {
+  color: #fff;
+}
+
+footer {
+  background: #111;
+  color: #fff;
+  padding: 2em;
+  text-align: center;
+}
+
+footer .socials {
+  margin-top: 1em;
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+}
+
+footer .socials a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: color 0.3s ease;
+}
+
+footer .socials a:hover {
+  color: #e60000;
+}
+
+footer .socials i {
+  margin-right: 0.5em;
+  font-size: 1.2em;
+}
+
+/* Features section */
+/* 🌟 Features Page Styling */
+.features-page {
+  padding: 4em 2em;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* 🔹 Section Intro */
+.feature-intro {
+  text-align: center;
+  margin-bottom: 3em;
+}
+
+.feature-intro h2 {
+  font-size: 2.4em;
+  color: #e60000;
+  margin-bottom: 0.5em;
+}
+
+.feature-intro p {
+  font-size: 1.1em;
+  color: #555;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* 🧱 Feature Grid */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2em;
+}
+
+/* 📦 Feature Cards */
+.feature-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 2em;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card h3 {
+  font-size: 1.4em;
+  color: #222;
+  margin-bottom: 1em;
+  line-height: 1.3;
+}
+
+.feature-card p {
+  font-size: 1em;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 📱 Responsive Tweaks */
+@media screen and (max-width: 768px) {
+  .features-page {
+    padding: 2em 1.5em;
+  }
+
+  .feature-intro h2 {
+    font-size: 2em;
+  }
+
+  .feature-card {
+    padding: 1.5em;
+  }
+}
+
+
+/* GAllery page */
+/* 🖼️ Gallery Page */
+.gallery-page {
+  padding: 4em 2em;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.gallery-intro {
+  text-align: center;
+  margin-bottom: 3em;
+}
+
+.gallery-intro h2 {
+  font-size: 2.4em;
+  color: #e60000;
+  margin-bottom: 0.5em;
+}
+
+.gallery-intro p {
+  font-size: 1.1em;
+  color: #555;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* 📸 Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2em;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* 🖼️ Image Styling */
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px 10px 0 0;
+}
+
+/* 📝 Caption */
+.gallery-item p {
+  padding: 1em;
+  font-size: 0.95em;
+  color: #444;
+  text-align: center;
+  border-top: 1px solid #eee;
+  margin: 0;
+}
+
+/* 📱 Responsive Tweaks */
+@media screen and (max-width: 768px) {
+  .gallery-page {
+    padding: 2em 1.5em;
+  }
+
+  .gallery-intro h2 {
+    font-size: 2em;
+  }
+
+  .gallery-grid {
+    gap: 1.5em;
+  }
+}
+
+
+
+
+/* Team page */
+/* 🧑‍🏫 Team Page Layout */
+.team-page {
+  padding: 4em 2em;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.team-intro {
+  text-align: center;
+  margin-bottom: 3em;
+}
+
+.team-intro h2 {
+  font-size: 2.4em;
+  color: #e60000;
+  margin-bottom: 0.5em;
+}
+
+.team-intro p {
+  font-size: 1.1em;
+  color: #555;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* 👥 Coach Grid */
+.trainer-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2em;
+}
+
+/* 🎓 Coach Cards */
+.trainer-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  padding: 1.5em;
+}
+
+.trainer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.trainer-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* 🧾 Coach Info */
+.trainer-card h3 {
+  font-size: 1.5em;
+  margin: 1em 0 0.5em;
+  color: #222;
+}
+
+.trainer-card p {
+  font-size: 1em;
+  color: #555;
+}
+
+/* 📧 Contact Button */
+.contactUs {
+  display: inline-block;
+  margin-top: 1em;
+  padding: 0.6em 1.2em;
+  background: #e60000;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.contactUs:hover {
+  background: #990000;
+}
+
+/* 🧠 Meta Info List */
+.coach-meta {
+  list-style: none;
+  padding: 0;
+  margin: 1em 0 0;
+  text-align: left;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.coach-meta li {
+  margin-bottom: 0.5em;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.coach-meta i {
+  margin-right: 0.6em;
+  color: #e60000;
+  font-size: 1em;
+}
+
+/* 📱 Responsive Tweaks */
+@media screen and (max-width: 768px) {
+  .trainer-card img {
+    height: 220px;
+  }
+}
+
+
+
+
+/* Contact page */
+.contact-page {
+  padding: 2em;
+}
+
+.contact-intro {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+.contact-form form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.contact-form button {
+  padding: 0.8em;
+  border: none;
+  background-color: #e60000;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #990000;
+}
+
+/* 📬 Contact Page */
+.contact-page {
+  padding: 4em 2em;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.contact-intro {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+.contact-intro h2 {
+  font-size: 2.2em;
+  color: #e60000;
+}
+
+.contact-intro p {
+  font-size: 1.1em;
+  color: #555;
+}
+
+.contact-form form {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact-form button {
+  background: #e60000;
+  color: #fff;
+  font-weight: bold;
+  padding: 0.9em;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #990000;
+}
+
+/* 🙋 FAQ Section */
+.faq-section {
+  margin-top: 4em;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 2em;
+  color: #e60000;
+  margin-bottom: 1.5em;
+}
+
+.faq-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.faq-item {
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  padding: 1.2em;
+  transition: box-shadow 0.3s ease;
+}
+
+.faq-item h3 {
+  font-size: 1.1em;
+  color: #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  margin: 0;
+}
+
+.faq-item p {
+  margin-top: 0.8em;
+  color: #444;
+  font-size: 0.95em;
+  display: none;
+}
+
+.faq-item.open p {
+  display: block;
+}
+
+.faq-item.open {
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+
+/*Media query*/
+@media screen and (max-width: 480px) {
+  .timer button {
+    width: 90%;
+    margin-bottom: 0.5em;
+  }
+
+  .logo h1 {
+    font-size: 1.2em;
+  }
+
+  .hero-content h2 {
+    font-size: 1.8em;
+  }
+
+  .progress-chart h2 {
+    font-size: 1.5em;
+  }
+}
+
+/* Mobile styles */
+@media screen and (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5em;
+  }
+  .hero-content {
+    padding: 1em 0;
+  }
+
+  .hero-overlay h2 {
+    font-size: 2em;
+  }
+  .hero-overlay p {
+    font-size: 1em;
+  }
+  .hero-overlay {
+    padding: 1.2em;
+  }
+
+  .image-strip {
+    display: flex;
+    gap: 1.2em;
+    min-width: 1500px; /* Or whatever fits all 10 images comfortably */
+    animation: loopScroll 30s linear infinite;
+  }
+
+
+
+  @keyframes loopScrollMobile {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+}
+
+/* Responsive tweaks */
+@media screen and (max-width: 768px) {
+  .feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  /* Horizontal image loop */
+  .image-loop-section {
+    overflow: hidden;
+    background-color: #111;
+    padding: 2em 0;
+  }
+
+  .image-loop-container {
+    width: 100%;
+    position: relative;
+  }
+
+  .image-strip {
+    display: flex;
+    gap: 1.2em;
+    width: calc(150px * 40 + 1.2em * 9); /* Total width of images + gaps */
+    animation: loopScroll 50s linear infinite;
+  }
+
+  .image-strip img {
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+}

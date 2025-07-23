@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | BodyBuilder Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo" />
+      <h1>BodyBuilder</h1>
+    </div>
+    <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span id="menu-icon">☰</span>
+      <span id="close-icon">✖</span>
+    </div>
+  </header>
+
+  <!-- Contact Section -->
+  <main class="contact-page">
+
+    <section class="contact-intro" data-aos="fade-down">
+      <h2>Let’s Talk Gains</h2>
+      <p>Got questions, feedback, or need help getting started? We’re here to support your journey.</p>
+    </section>
+
+    <section class="contact-form" data-aos="fade-up">
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" data-aos="fade-up">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-box">
+        <div class="faq-item">
+          <h3 onclick="toggleFaq(this)">How do I track my workouts? <i class="fas fa-chevron-down"></i></h3>
+          <p>You can log sets, reps, rest times and exercise notes in your dashboard after logging in.</p>
+        </div>
+        <div class="faq-item">
+          <h3 onclick="toggleFaq(this)">Is BodyBuilder Pro suitable for beginners? <i class="fas fa-chevron-down"></i></h3>
+          <p>Yes! We offer beginner-friendly plans and coaching tips tailored to your goals.</p>
+        </div>
+        <div class="faq-item">
+          <h3 onclick="toggleFaq(this)">Can I log nutrition and supplements? <i class="fas fa-chevron-down"></i></h3>
+          <p>Absolutely. Use our tracker to log meals, macros, hydration, and supplements.</p>
+        </div>
+        <div class="faq-item">
+          <h3 onclick="toggleFaq(this)">Is support available if I get stuck? <i class="fas fa-chevron-down"></i></h3>
+          <p>Yes, you can reach out via this contact form or through in-app chat once signed in.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 BodyBuilder Pro. All rights reserved.</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+      <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script>
+    function toggleFaq(elem) {
+      const faqItem = elem.parentElement;
+      faqItem.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

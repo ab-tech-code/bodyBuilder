@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <title>BodyBuilder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+<header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Logo" />
+    <h1>BodyBuilder pro</h1>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav id="nav-menu">
+    <a href="features.html">Features</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="team.html">Team</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- Hamburger Icon (mobile only) -->
+  <div class="hamburger" onclick="toggleMenu()">
+    <span id="menu-icon">☰</span>
+    <span id="close-icon">✖</span>
+  </div>
+</header>
+
+
+
+  <!-- Hero Section -->
+  <section class="hero-full">
+    <div class="hero-overlay">
+      <h2>Train Like a Champion</h2>
+      <p>Track workouts, nutrition, and progress in one sleek platform.</p>
+      <a href="features.html" class="cta-btn">Explore Features</a>
+    </div>
+  </section>
+
+  <section class="homepage-features" data-aos="fade-up">
+  <h2>Why Choose BodyBuilder Pro?</h2>
+  <div class="feature-grid">
+    <div class="feature-box">🏋️ Smart Workout Tracking</div>
+    <div class="feature-box">🥗 Nutrition & Supplement Insights</div>
+    <div class="feature-box">📊 Progress Analytics</div>
+    <!--<div class="feature-box">💬 Built-in Community Chat</div>-->
+    <div class="feature-box">🔔 Daily Reminders & Motivation</div>
+    <div class="feature-box">🧠 Expert Coaching Support</div>
+  </div>
+  </section>
+
+  <section class="image-loop-section" data-aos="fade-right">
+  <div class="image-loop-container">
+    <div class="image-strip">
+      <img src="Gallery/progress1.jpeg" alt="Loop 1" />
+      <img src="images/f2.jpg" alt="Loop 2" />
+      <img src="images/f3.jpg" alt="Loop 3" />
+      <img src="Gallery/progress4.jpeg" alt="Loop 4" />
+      <img src="Gallery/progress6.jpeg" alt="Loop 5" />
+      <img src="images/f6.jpg" alt="Loop 6" />
+      <img src="Gallery/progress7.jpeg" alt="Loop 7" />
+      <img src="images/f8.jpeg" alt="Loop 8" />
+      <img src="Gallery/progress2.jpeg" alt="Loop 9" />
+      <img src="Gallery/progress8.jpeg" alt="Loop 10" />
+      <img src="Gallery/progress1.jpeg" alt="Loop 1" />
+      <img src="images/f2.jpg" alt="Loop 2" />
+      <img src="images/f3.jpg" alt="Loop 3" />
+      <img src="Gallery/progress4.jpeg" alt="Loop 4" />
+      <img src="Gallery/progress6.jpeg" alt="Loop 5" />
+      <img src="images/f6.jpg" alt="Loop 6" />
+      <img src="Gallery/progress7.jpeg" alt="Loop 7" />
+      <img src="images/f8.jpeg" alt="Loop 8" />
+      <img src="Gallery/progress2.jpeg" alt="Loop 9" />
+      <img src="Gallery/progress8.jpeg" alt="Loop 10" />
+      <img src="Gallery/progress1.jpeg" alt="Loop 1" />
+      <img src="images/f2.jpg" alt="Loop 2" />
+      <img src="images/f3.jpg" alt="Loop 3" />
+      <img src="Gallery/progress4.jpeg" alt="Loop 4" />
+      <img src="Gallery/progress6.jpeg" alt="Loop 5" />
+      <img src="images/f6.jpg" alt="Loop 6" />
+      <img src="Gallery/progress7.jpeg" alt="Loop 7" />
+      <img src="images/f8.jpeg" alt="Loop 8" />
+      <img src="Gallery/progress2.jpeg" alt="Loop 9" />
+      <img src="Gallery/progress8.jpeg" alt="Loop 10" />
+    </div>
+  </div>
+ </section>
+
+
+
+  <!-- Workout Timer -->
+  <section class="timer" data-aos="zoom-in-up">
+    <h2>Workout Timer</h2>
+    <div id="countdown">00:00</div>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+  </section>
+
+  <section class="auth-section">
+    <div class="auth-container">
+      <div class="form-wrapper">
+
+        <!-- Login Form -->
+        <form id="loginForm" class="form-content active">
+          <h3>Welcome Back</h3>
+          <input type="email" placeholder="Email address" required />
+          <input type="password" placeholder="Password" required />
+          <button type="submit">Log In</button>
+          <p class="form-toggle-text">
+            Don't have an account?
+            <span onclick="switchToSignup()">Sign up</span>
+          </p>
+        </form>
+
+        <!-- Sign-Up Form -->
+        <form id="signupForm" class="form-content ">
+          <h3>Create Account</h3>
+          <input type="text" placeholder="Username" required />
+          <input type="email" placeholder="Email address" required />
+          <input type="password" placeholder="Password" required />
+          <button type="submit">Sign Up</button>
+          <p class="form-toggle-text">
+            Already have an account?
+            <span onclick="switchToLogin()">Log in</span>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- Progress Chart -->
+   <section class="progress-chart" data-aos="fade-up">
+    <h2>Your Progress</h2>
+    <canvas id="progressChart"></canvas>
+  </section>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 BodyBuilder Pro. All rights reserved.</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+      <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+</body>
+</html>
