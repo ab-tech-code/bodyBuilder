@@ -6,6 +6,17 @@ function toggleMenu() {
   hamburger.classList.toggle('open');
 }
 
+// Show alert messages
+function showAlert(message, type = 'success') {
+  const alertBox = document.createElement('div');
+  alertBox.className = `alert ${type}`;
+  alertBox.textContent = message;
+  document.body.appendChild(alertBox);
+  setTimeout(() => {
+    alertBox.remove();
+  }, 3000);
+}
+
 
 
 
@@ -31,11 +42,27 @@ signupForm.addEventListener('submit', (e) => {
   switchToLogin();
 });
 
-// Optional login success alert
-loginForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  alert('Logged in successfully!');
-});
+if (loginForm) {
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = loginForm.querySelector('input[type="email"]').value;
+    const password = loginForm.querySelector('input[type="password"]').value;
+
+    const res = await fetch('http://localhost:3000/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      showAlert('Logged in successfully!');
+      // TODO: Redirect to a dashboard page
+    } else {
+      showAlert(data.message, 'error');
+    }
+  });
+}
 
 
 
@@ -111,3 +138,30 @@ function notifyUser(message) {
 setTimeout(() => {
   notifyUser("💥 Time to log today's workout or stretch!");
 }, 600000);
+
+// Contact form submission
+document.addEventListener('DOMContentLoaded', () => {
+  const contactForm = document.querySelector('.contact-form form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = contactForm.querySelector('input[type="text"]').value;
+      const email = contactForm.querySelector('input[type="email"]').value;
+      const message = contactForm.querySelector('textarea').value;
+
+      const res = await fetch('http://localhost:3000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        showAlert('Message sent successfully!');
+        contactForm.reset();
+      } else {
+        showAlert(data.message, 'error');
+      }
+    });
+  }
+});
